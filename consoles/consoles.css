@@ -70,3 +70,15 @@
         grid-template-columns: 1fr;
     }
 }
+
+.grid4 .card-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+}
+
+.grid4 .card-link:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: -3px;
+    border-radius: var(--r);
+}
