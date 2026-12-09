@@ -53,6 +53,22 @@ img {
     border-radius: 6px;
 }
 
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    padding: .6rem 1rem;
+    background: var(--blue);
+    color: #0c1426;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
 .wrap {
     width: min(var(--wrap), 100% - 2.5rem);
     margin-inline: auto;
@@ -67,6 +83,21 @@ section {
     margin-top: 1rem;
 }
 
+.page-title {
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    font-weight: 700;
+}
+
+.head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+}
+
+/* botões */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -103,6 +134,7 @@ section {
     border-color: var(--blue);
 }
 
+/* mídia com zoom no hover */
 .media {
     position: relative;
     overflow: hidden;
@@ -116,16 +148,33 @@ section {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform .6s;
     border-radius: 15px;
+    transition: transform .6s ease;
 }
 
-a:hover > .media img,
-.card:hover .media img {
-    transform: scale(1.04);
+.media:hover img {
+    transform: scale(1.06);
 }
 
-/* header */
+/* produtos em fundo branco já na proporção do card: ocupam tudo */
+.media-contain img {
+    object-fit: cover;
+}
+
+/* cards com elevação no hover */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    transition: border-color .25s, transform .25s;
+}
+
+.card:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+}
+
+/* cabeçalho */
 header {
     position: sticky;
     top: 0;
@@ -152,9 +201,9 @@ header {
     text-transform: uppercase;
 }
 
-.logo svg {
-    width: 34px;
-    height: 34px;
+.logo img {
+    height: 44px;
+    width: auto;
 }
 
 nav ul {
@@ -168,12 +217,24 @@ nav a {
     transition: color .2s;
 }
 
-nav a:hover {
+nav a:hover,
+nav a[aria-current="page"] {
     color: var(--blue);
 }
 
 .mobile-only {
     display: none;
+}
+
+@media (min-width: 981px) {
+    nav a[aria-current="page"]::after {
+        content: "";
+        display: block;
+        height: 2px;
+        margin-top: 4px;
+        border-radius: 2px;
+        background: var(--blue);
+    }
 }
 
 #menu,
@@ -230,7 +291,7 @@ nav a:hover {
     transform: rotate(-45deg);
 }
 
-/* hero */
+/* hero (home) */
 .hero {
     padding-top: clamp(3rem, 7vw, 6rem);
     position: relative;
@@ -238,14 +299,8 @@ nav a:hover {
     box-shadow: 0 30px 80px -30px rgba(54, 118, 173, .55);
 }
 
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 640px;
-    height: 640px;
-    right: -160px;
-    top: -120px;
-    pointer-events: none;
+.media-hero {
+    aspect-ratio: 4/5;
 }
 
 .hero .wrap {
@@ -287,6 +342,12 @@ nav a:hover {
     border-radius: 14px;
     background: var(--surface);
     min-width: 210px;
+    transition: border-color .25s, transform .25s;
+}
+
+.pill:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
 }
 
 .pill b {
@@ -299,6 +360,7 @@ nav a:hover {
     color: var(--muted);
 }
 
+/* rodapé */
 footer {
     border-top: 1px solid var(--line);
     padding: 2.5rem 0;
@@ -325,6 +387,7 @@ footer a:hover {
     color: var(--text);
 }
 
+/* WhatsApp flutuante */
 .wpp {
     position: fixed;
     right: 1.1rem;
@@ -337,6 +400,11 @@ footer a:hover {
     display: grid;
     place-items: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    transition: transform .2s;
+}
+
+.wpp:hover {
+    transform: scale(1.08);
 }
 
 .wpp svg {
@@ -350,10 +418,6 @@ footer a:hover {
         grid-template-columns: 1fr;
     }
 
-    .hero .media {
-        aspect-ratio: 16/10;
-        width: 100%;
-    }
 
     .burger {
         display: flex;
@@ -380,7 +444,7 @@ footer a:hover {
     }
 
     #menu:checked ~ nav {
-        max-height: 460px;
+        max-height: 520px;
     }
 
     nav ul {
@@ -429,8 +493,11 @@ footer a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    * {
+    *,
+    *::before,
+    *::after {
         transition: none !important;
+        animation: none !important;
         scroll-behavior: auto !important;
     }
 }

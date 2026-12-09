@@ -9,11 +9,6 @@
     aspect-ratio: 1/1;
 }
 
-h2 {
-    font-size: clamp(2rem, 4.2vw, 3.2rem);
-    font-weight: 700;
-}
-
 .facts {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -26,6 +21,11 @@ h2 {
     background: var(--surface);
     border-left: 3px solid var(--blue);
     border-radius: 0 12px 12px 0;
+    transition: transform .25s;
+}
+
+.fact:hover {
+    transform: translateX(4px);
 }
 
 .fact b {
